@@ -22,7 +22,7 @@ BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS += --flags 3
 AUDIO_FEATURE_ELLIPTIC_ULTRASOUND_SUPPORT := true
 
 # Camera
-TARGET_TS_MAKEUP := true
+TARGET_TS_MAKEUP := false
 TARGET_USES_QTI_CAMERA_DEVICE := true
 BOARD_QTI_CAMERA_32BIT_ONLY := true
 MALLOC_SVELTE_FOR_LIBC32 := true
@@ -32,6 +32,9 @@ $(call project-set-path,qcom-camera,$(DEVICE_PATH)/camera)
 # Device Path
 DEVICE_PATH := device/xiaomi/lavender
 
+# Sepolicy
+BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
+
 # DT2W
 TARGET_TAP_TO_WAKE_NODE := "/sys/touchpanel/double_tap"
 
@@ -39,7 +42,7 @@ TARGET_TAP_TO_WAKE_NODE := "/sys/touchpanel/double_tap"
 TARGET_SCREEN_DENSITY := 420
 
 # Kernel
-TARGET_KERNEL_CONFIG := lavender_defconfig
+TARGET_KERNEL_CONFIG := vendor/xiaomi/sdm660_defconfig vendor/xiaomi/lavender.config
 
 # Manifest
 DEVICE_MANIFEST_FILE += $(DEVICE_PATH)/manifest.xml

@@ -43,7 +43,15 @@ PRODUCT_PACKAGES += \
 # Consumerir
 BOARD_HAVE_IR := true
 
+# Lights
+# sdm660-common requests android.hardware.light-service.xiaomi, which is not
+# defined in this tree (the original HAL was removed by c8d924ba). Provide the
+# lavender-only AIDL lights HAL so the backlight can be controlled again.
+PRODUCT_PACKAGES += \
+    android.hardware.lights-service.lavender
+
 # Device properties
+TARGET_SYSTEM_PROP += $(DEVICE_PATH)/properties/system.prop
 TARGET_VENDOR_PROP += $(DEVICE_PATH)/properties/vendor.prop
 
 # FM
@@ -104,4 +112,5 @@ PRODUCT_DEVICE := lavender
 PRODUCT_MODEL := Redmi Note 7 (AOSP)
 PRODUCT_BRAND := Xiaomi
 PRODUCT_MANUFACTURER := Xiaomi
+
 

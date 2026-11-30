@@ -1,0 +1,25 @@
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+// Lavender-specific AIDL lights HAL.
+// Restored from the old sdm660-common lights HAL (deleted by c8d924ba) so that
+// the display backlight can be controlled again. Scoped to lavender only.
+cc_binary {
+    name: "android.hardware.lights-service.lavender",
+    relative_install_path: "hw",
+    init_rc: ["android.hardware.lights-service.lavender.rc"],
+    vintf_fragments: ["android.hardware.lights-service.lavender.xml"],
+    vendor: true,
+    shared_libs: [
+        "libbase",
+        "liblog",
+        "libhardware",
+        "libbinder_ndk",
+        "android.hardware.light-V2-ndk",
+    ],
+    srcs: [
+        "Lights.cpp",
+        "main.cpp",
+    ],
+}
