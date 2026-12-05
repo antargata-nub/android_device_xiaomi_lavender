@@ -13,12 +13,8 @@ DEVICE_PATH := device/xiaomi/lavender
 
 # Soong
 PRODUCT_SOONG_NAMESPACES += \
-    $(DEVICE_PATH)
-
-# Overlays
-DEVICE_PACKAGE_OVERLAYS += \
-	 $(DEVICE_PATH)/overlay \
-	 $(DEVICE_PATH)/overlay-lineage
+    $(DEVICE_PATH) \
+    hardware/xiaomi
 
 # PRODUCT_SHIPPING_API_LEVEL indicates the first api level, device has been commercially launched on.
 PRODUCT_SHIPPING_API_LEVEL := 28
@@ -43,12 +39,6 @@ PRODUCT_PACKAGES += \
 # Consumerir
 BOARD_HAVE_IR := true
 
-# Lights
-# sdm660-common requests android.hardware.light-service.xiaomi, which is not
-# defined in this tree (the original HAL was removed by c8d924ba). Provide the
-# lavender-only AIDL lights HAL so the backlight can be controlled again.
-PRODUCT_PACKAGES += \
-    android.hardware.lights-service.lavender
 
 # Device properties
 TARGET_SYSTEM_PROP += $(DEVICE_PATH)/properties/system.prop
@@ -58,13 +48,16 @@ TARGET_VENDOR_PROP += $(DEVICE_PATH)/properties/vendor.prop
 BOARD_HAVE_QCOM_FM := true
 
 # Overlays
+DEVICE_PACKAGE_OVERLAYS += \
+    $(DEVICE_PATH)/overlay \
+    $(DEVICE_PATH)/overlay-lineage
+
 PRODUCT_PACKAGES += \
-    LavenderApertureOverlay \
     LavenderFrameworksOverlay \
     LavenderSettingsOverlay \
     LavenderSystemUIOverlay \
-    NoCutoutOverlay \
-    NotchBarKiller
+    LavenderWifiOverlay \
+    NoCutoutOverlay
 
 # Permissions
 PRODUCT_COPY_FILES += \
@@ -79,6 +72,7 @@ PRODUCT_COPY_FILES += \
 
 # Ramdisk
 PRODUCT_PACKAGES += \
+    fstab.qcom \
 	init.device.rc
 
 # Recovery
@@ -103,14 +97,11 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     LavenderWifiOverlay
 
+# USB (LineageOS 20)
+PRODUCT_PACKAGES += \
+    android.hardware.usb@1.0-service
+
 # Vendor files
 $(call inherit-product, vendor/xiaomi/lavender/lavender-vendor.mk)
-
-# AOSP DEVICE
-PRODUCT_NAME := aosp_lavender
-PRODUCT_DEVICE := lavender
-PRODUCT_MODEL := Redmi Note 7 (AOSP)
-PRODUCT_BRAND := Xiaomi
-PRODUCT_MANUFACTURER := Xiaomi
 
 
