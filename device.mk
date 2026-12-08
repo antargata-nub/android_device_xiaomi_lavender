@@ -97,10 +97,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     LavenderWifiOverlay
 
-# USB (LineageOS 20)
-PRODUCT_PACKAGES += \
-    android.hardware.usb@1.0-service
-
+# USB (provided by sdm660-common)
 # Vendor files
 $(call inherit-product, vendor/xiaomi/lavender/lavender-vendor.mk)
 
