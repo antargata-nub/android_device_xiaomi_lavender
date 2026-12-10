@@ -29,6 +29,12 @@ MALLOC_SVELTE_FOR_LIBC32 := true
 USE_DEVICE_SPECIFIC_CAMERA := true
 $(call project-set-path,qcom-camera,$(DEVICE_PATH)/camera)
 
+WITH_LAVENDER_LEICA_CAMERA ?= true
+ifneq ($(WITH_LAVENDER_LEICA_CAMERA),false)
+TARGET_USES_MIUI_CAMERA := true
+include vendor/xiaomi/lavender/miuicamera/BoardConfig.mk
+endif
+
 # Device Path
 DEVICE_PATH := device/xiaomi/lavender
 

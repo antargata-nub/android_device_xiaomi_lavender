@@ -36,6 +36,8 @@ TARGET_SCREEN_HEIGHT := 2340
 TARGET_SCREEN_WIDTH := 1080
 
 # Camera
+WITH_LAVENDER_LEICA_CAMERA ?= true
+
 PRODUCT_PACKAGES += \
     camera.sdm660 \
     libMegviiFacepp-0.5.2
@@ -113,4 +115,6 @@ PRODUCT_MODEL := Redmi Note 7 (AOSP)
 PRODUCT_BRAND := Xiaomi
 PRODUCT_MANUFACTURER := Xiaomi
 
-
+ifneq ($(WITH_LAVENDER_LEICA_CAMERA),false)
+$(call inherit-product, vendor/xiaomi/lavender/miuicamera/config.mk)
+endif
