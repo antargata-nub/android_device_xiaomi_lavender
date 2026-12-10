@@ -39,5 +39,5 @@ TARGET_VENDOR_PRODUCT_NAME := lavender
 
 -include vendor/private/keys/keys.mk
 
-DEVICE_MAINTAINER := Arsya.
-DEVICE_MAINTAINER_LINK := https://t.me/Arsya_S
+DEVICE_MAINTAINER := Zett | jhTeam
+DEVICE_MAINTAINER_LINK := https://t.me/ngesantuyy
