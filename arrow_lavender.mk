@@ -24,6 +24,9 @@
 # Inherit device configuration
 $(call inherit-product, device/xiaomi/lavender/device.mk)
 
+# Dolby Atmos (vendor/lunaris/dolby) - must be set before inheriting Arrow config
+TARGET_USE_DOLBY ?= true
+
 # Inherit some common Arrow stuff
 $(call inherit-product, vendor/arrow/config/common.mk)
 
@@ -37,7 +40,13 @@ PRODUCT_MODEL := Redmi Note 7
 
 TARGET_VENDOR_PRODUCT_NAME := lavender
 
--include vendor/private/keys/keys.mk
+# Signing keys (optional). Supports both common layouts; can be overridden:
+#   SIGNING_KEYS=vendor/private/keys/keys/keys.mk m bacon
+SIGNING_KEYS ?= $(wildcard vendor/private/keys/keys.mk)
+ifeq ($(strip $(SIGNING_KEYS)),)
+SIGNING_KEYS := $(wildcard vendor/private/keys/keys/keys.mk)
+endif
+-include $(SIGNING_KEYS)
 
 DEVICE_MAINTAINER := Zett | jhTeam
 DEVICE_MAINTAINER_LINK := https://t.me/ngesantuyy
