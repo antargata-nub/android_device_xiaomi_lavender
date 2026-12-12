@@ -31,13 +31,6 @@ PRODUCT_COPY_FILES += \
 	$(DEVICE_PATH)/audio/audio_platform_info_intcodec.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_platform_info_intcodec.xml \
 	$(DEVICE_PATH)/audio/mixer_paths.xml:$(TARGET_COPY_OUT_VENDOR)/etc/mixer_paths.xml
 
-# Dolby (lavender): override common audio/media codec configs
-PRODUCT_COPY_FILES := $(filter-out %/etc/audio_effects.xml,$(PRODUCT_COPY_FILES))
-PRODUCT_COPY_FILES := $(filter-out %/etc/media_codecs.xml,$(PRODUCT_COPY_FILES))
-PRODUCT_COPY_FILES += \
-	$(DEVICE_PATH)/configs/audio/audio_effects.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_effects.xml \
-	$(DEVICE_PATH)/configs/media/media_codecs.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs.xml
-
 # Boot animation
 TARGET_SCREEN_HEIGHT := 2340
 TARGET_SCREEN_WIDTH := 1080
