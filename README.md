@@ -39,3 +39,15 @@ with Aperture instead, set `WITH_LAVENDER_LEICA_CAMERA=false`.
 See the vendor port's `README.md` for build requirements, device test coverage and
 log collection. Runtime operation, including portrait, night and 48 MP modes,
 must be verified on the physical device after flashing the complete ROM.
+
+Rear video EIS uses the existing QCamera EIS 2.0 implementation. The vendor
+properties select `persist.vendor.camera.is_type=4` and
+`persist.vendor.camera.is_type_preview=4`; the HAL3 capability flag is initialized
+and reset before querying sensor support. Matching Leica resource defaults enable
+normal video stabilization. Test rear 1080p30 after flashing, and check persistent
+property values when upgrading an older build. The vendor port's `CHANGELOG.md`
+and `BLOB_AUDIT.md` record both repositories' changes and blob provenance.
+
+The device `Android.mk` explicitly includes the camera port's Make rules so its
+MiuiExtraPhoto and calibration library symlinks are installed despite the parent
+vendor repository's `Android.mk` stopping the automatic directory scan.

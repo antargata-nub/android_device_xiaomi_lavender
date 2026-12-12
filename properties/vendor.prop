@@ -18,6 +18,10 @@ persist.vendor.camera.display.umax=1920x1080
 persist.vendor.camera.display.lmax=1280x720
 persist.vendor.camera.eis.enable=1
 persist.camera.eis.enable=1
+# HAL3 gates EIS on is_type as well as the framework stabilization request.
+# 4 is IS_TYPE_EIS_2_0 in this device's QCamera stack.
+persist.vendor.camera.is_type=4
+persist.vendor.camera.is_type_preview=4
 persist.vendor.camera.dual.isp.sync=0
 persist.vendor.camera.HAL3.enabled=1
 persist.vendor.camera.perflock.enable=0
