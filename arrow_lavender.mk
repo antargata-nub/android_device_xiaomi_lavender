@@ -30,6 +30,12 @@ TARGET_USE_DOLBY ?= true
 # Inherit some common Arrow stuff
 $(call inherit-product, vendor/arrow/config/common.mk)
 
+# Build Description
+PRODUCT_BUILD_PROP_OVERRIDES += \
+    BuildDesc="lavender-user 10 QKQ1.190910.002 V12.5.3.0.QFGMIXM release-keys" \
+    BUILD_FINGERPRINT := xiaomi/lavender/lavender:10/QKQ1.190910.002/V12.5.3.0.QFGMIXM:user/release-keys
+    DeviceProduct=lavender
+
 # Device identifier
 PRODUCT_NAME := arrow_lavender
 PRODUCT_MANUFACTURER := Xiaomi
