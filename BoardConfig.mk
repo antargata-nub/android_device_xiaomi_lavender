@@ -21,11 +21,8 @@ BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS += --flags 3
 # Audio
 AUDIO_FEATURE_ELLIPTIC_ULTRASOUND_SUPPORT := true
 
-# Dolby (vendor/lunaris/dolby)
+# Dolby (vendor/lunaris/dolby) - included by vendor/arrow/config/BoardConfigArrow.mk
 TARGET_USE_DOLBY ?= true
-ifeq ($(filter vendor/lunaris/dolby/sepolicy/vendor,$(BOARD_VENDOR_SEPOLICY_DIRS)),)
--include vendor/lunaris/dolby/BoardConfigDolby.mk
-endif
 
 # Camera
 TARGET_TS_MAKEUP := false
