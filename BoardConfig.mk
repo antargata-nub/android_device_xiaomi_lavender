@@ -26,7 +26,6 @@ USE_DEVICE_SPECIFIC_CAMERA := true
 SOONG_CONFIG_NAMESPACES += qcomcamera
 SOONG_CONFIG_qcomcamera += target_device
 SOONG_CONFIG_qcomcamera_target_device := lavender
-$(call project-set-path,qcom-camera,hardware/qcom-caf/sdm660/camera)
 
 # Device Path
 DEVICE_PATH := device/xiaomi/lavender
@@ -38,8 +37,7 @@ TARGET_TAP_TO_WAKE_NODE := "/sys/touchpanel/double_tap"
 TARGET_SCREEN_DENSITY := 420
 
 # Kernel
-TARGET_KERNEL_CONFIG += vendor/xiaomi/lavender.config
- 
+KERNEL_DEFCONFIG := vendor/xiaomi/lavender_defconfig
 # Manifest
 DEVICE_MANIFEST_FILE += $(DEVICE_PATH)/manifest.xml
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += $(DEVICE_PATH)/framework_compatibility_matrix.xml

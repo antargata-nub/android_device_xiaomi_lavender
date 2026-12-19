@@ -18,11 +18,9 @@ from extract_utils.main import (
 )
 
 namespace_imports = [
-    'hardware/qcom-caf/sdm660',
     'hardware/xiaomi',
     'vendor/xiaomi/lavender',
     'vendor/xiaomi/sdm660-common',
-    'vendor/qcom/opensource/display',
 ]
 
 def lib_fixup_vendor_suffix(lib: str, partition: str, *args, **kwargs):
