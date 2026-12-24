@@ -8,6 +8,14 @@ persist.vendor.camera.preview.ubwc=0
 persist.vendor.camera.stats.test=0
 vidc.enc.dcvs.extra-buff-count=2
 
+# EIS (used by Leica MiuiCamera video stabilization)
+persist.vendor.camera.eis.enable=1
+persist.camera.eis.enable=1
+# HAL3 gates EIS on is_type as well as the framework stabilization request.
+# 4 is IS_TYPE_EIS_2_0 in this device's QCamera stack.
+persist.vendor.camera.is_type=4
+persist.vendor.camera.is_type_preview=4
+
 persist.radio.multisim.config=dsds
 persist.vendor.iwlan.enable=true
 

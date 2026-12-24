@@ -24,3 +24,25 @@ Xiaomi Redmi Note 7 was announced and released in January 2019.
 ## Device picture
 
 ![Xiaomi Redmi Note 7](https://i01.appmifile.com/webfile/globalimg/products/pc/redmi-note7/gallery1-2.jpg)
+
+## Leica Camera (MiuiCamera)
+
+This device tree can optionally include the lavender Leica MiuiCamera vendor port.
+Sync the accompanying vendor port to `vendor/xiaomi/lavender/miuicamera` and fetch
+its Git LFS objects before building. This is a separate repository; pushing this
+device tree alone does not include the APK or the vendor port changes.
+
+The integration is inherited only by lavender. Its namespace, properties, overlay
+and SELinux policy are not added to `sdm660-common` or other products. To build
+with Aperture instead, set `WITH_LAVENDER_LEICA_CAMERA=false`.
+
+See the vendor port's `README.md` for build requirements, device test coverage and
+log collection. Runtime operation must be verified on the physical device after
+flashing the complete ROM.
+
+Rear video EIS uses the existing QCamera EIS 2.0 implementation. The vendor
+properties select `persist.vendor.camera.is_type=4` and
+`persist.vendor.camera.is_type_preview=4`; the HAL3 capability flag is initialized
+and reset before querying sensor support. The device `Android.mk` explicitly
+includes the camera port's Make rules so its MiuiExtraPhoto and calibration
+library symlinks are installed.

@@ -28,6 +28,12 @@ SOONG_CONFIG_qcomcamera += target_device
 SOONG_CONFIG_qcomcamera_target_device := lavender
 $(call project-set-path,qcom-camera,hardware/qcom-caf/sdm660/camera)
 
+WITH_LAVENDER_LEICA_CAMERA ?= true
+ifneq ($(WITH_LAVENDER_LEICA_CAMERA),false)
+TARGET_USES_MIUI_CAMERA := true
+include vendor/xiaomi/lavender/miuicamera/BoardConfig.mk
+endif
+
 # Device Path
 DEVICE_PATH := device/xiaomi/lavender
 
